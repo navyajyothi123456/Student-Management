@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h2>StudentPortal</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#studentForm">Add Student</a>
+            <a href="#studentTableBody">Student Records</a>
+        </div>
+    </nav>
+
+
+    <header>
+        <h1>Student Management System</h1>
+        <p>Manage your student records easily</p>
+    </header>
+
+    <main class="container" id="dashboard">
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <div>
+                    <h3>Total Students</h3>
+                    <p id="dashboardTotalStudents">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <h3>Total Courses</h3>
+                    <p id="dashboardTotalCourses">0</p>
+                </div>
+            </div>
+
+        </section>
+
+<!-- Course-wise Analytics -->
+<section class="analytics-section">
+    <h2>Course-wise Student Analytics</h2>
+
+    <div id="courseAnalytics" class="course-analytics">
+        <p>No course data available yet.</p>
+    </div>
+</section>
+
+<!-- Course Distribution Chart -->
+<section class="analytics-section">
+    <h2>Course Distribution Chart</h2>
+    <div style="max-width: 650px; height: 350px;">
+        <canvas id="courseChart"></canvas>
+    </div>
+</section>
+
+
+
+
+        <section class="form-section">
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+                <input type="hidden" id="studentId">
+
+                <label>Student Name</label>
+                <input type="text" id="name" placeholder="Enter student name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter email" required>
+
+                <label>Course</label>
+                <input type="text" id="course" placeholder="Enter course" required>
+
+                <label>Phone Number</label>
+                <input type="text" id="phone" placeholder="Enter phone number" required>
+
+                <button type="submit" id="saveButton">Add Student</button>
+                <button type="button" id="cancelButton" hidden>Cancel Edit</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Student Records</h2>
+
+            <p>Total Students: <span id="totalStudents">0</span></p>
+
+            <input type="text" id="searchInput" placeholder="Search students...">
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
